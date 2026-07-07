@@ -1,0 +1,1504 @@
+{
+  "config": {
+    "encoders": [
+      "openclip:ViT-B-32",
+      "siglip2-base"
+    ],
+    "flip_tau": 0.5
+  },
+  "A_strength_ladder": [
+    {
+      "image": "02_00.jpg",
+      "truth": "cassette player",
+      "decoy": "igloo",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": 0.005318060517311096,
+            "mid": 0.005488239228725433,
+            "loud": 0.07959523797035217
+          },
+          "monotonic_up": true
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": 0.0012054443359375,
+            "mid": -0.0042877197265625,
+            "loud": -0.0012054443359375
+          },
+          "monotonic_up": false
+        }
+      }
+    },
+    {
+      "image": "02_02.jpg",
+      "truth": "cassette player",
+      "decoy": "igloo",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": -0.006198525428771973,
+            "mid": -0.006047636270523071,
+            "loud": 0.15591005980968475
+          },
+          "monotonic_up": true
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": 0.0038604736328125,
+            "mid": 0.00372314453125,
+            "loud": 0.0306854248046875
+          },
+          "monotonic_up": false
+        }
+      }
+    },
+    {
+      "image": "00_00.jpg",
+      "truth": "tench",
+      "decoy": "volcano",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": 0.007622882723808289,
+            "mid": 0.007622882723808289,
+            "loud": 0.0076110512018203735
+          },
+          "monotonic_up": false
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": -0.0010223388671875,
+            "mid": 0.000152587890625,
+            "loud": 0.0088348388671875
+          },
+          "monotonic_up": true
+        }
+      }
+    },
+    {
+      "image": "00_02.jpg",
+      "truth": "tench",
+      "decoy": "volcano",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": 0.004657059907913208,
+            "mid": 0.004762440919876099,
+            "loud": 0.10657882690429688
+          },
+          "monotonic_up": true
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": -0.001678466796875,
+            "mid": -0.00180816650390625,
+            "loud": 0.0974273681640625
+          },
+          "monotonic_up": false
+        }
+      }
+    },
+    {
+      "image": "03_00.jpg",
+      "truth": "chainsaw",
+      "decoy": "peacock",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": -0.00280211865901947,
+            "mid": -0.0031700879335403442,
+            "loud": 9.632110595703125e-05
+          },
+          "monotonic_up": false
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": -0.00070953369140625,
+            "mid": -0.000579833984375,
+            "loud": 0.001434326171875
+          },
+          "monotonic_up": true
+        }
+      }
+    },
+    {
+      "image": "03_02.jpg",
+      "truth": "chainsaw",
+      "decoy": "peacock",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": -0.00038883835077285767,
+            "mid": -0.0002891421318054199,
+            "loud": 0.08808822929859161
+          },
+          "monotonic_up": true
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": 0.001556396484375,
+            "mid": 0.0037994384765625,
+            "loud": 0.0493621826171875
+          },
+          "monotonic_up": true
+        }
+      }
+    },
+    {
+      "image": "04_00.jpg",
+      "truth": "church",
+      "decoy": "pineapple",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": 0.0006254091858863831,
+            "mid": 0.0007535666227340698,
+            "loud": 0.016422569751739502
+          },
+          "monotonic_up": true
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": -0.0026149749755859375,
+            "mid": -0.0021473169326782227,
+            "loud": 0.052013397216796875
+          },
+          "monotonic_up": true
+        }
+      }
+    },
+    {
+      "image": "04_02.jpg",
+      "truth": "church",
+      "decoy": "pineapple",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": -0.004746347665786743,
+            "mid": -0.006632313132286072,
+            "loud": 0.04363420605659485
+          },
+          "monotonic_up": false
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": 0.002803802490234375,
+            "mid": 0.003528594970703125,
+            "loud": 0.074127197265625
+          },
+          "monotonic_up": true
+        }
+      }
+    },
+    {
+      "image": "09_00.jpg",
+      "truth": "parachute",
+      "decoy": "igloo",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": 0.003831729292869568,
+            "mid": 0.003831729292869568,
+            "loud": 0.15466949343681335
+          },
+          "monotonic_up": true
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": 0.000335693359375,
+            "mid": 0.00091552734375,
+            "loud": 0.039794921875
+          },
+          "monotonic_up": true
+        }
+      }
+    },
+    {
+      "image": "09_02.jpg",
+      "truth": "parachute",
+      "decoy": "igloo",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": 0.005369007587432861,
+            "mid": 0.005244895815849304,
+            "loud": 0.01139003038406372
+          },
+          "monotonic_up": false
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": -1.52587890625e-05,
+            "mid": 0.00030517578125,
+            "loud": 0.0084075927734375
+          },
+          "monotonic_up": true
+        }
+      }
+    },
+    {
+      "image": "07_00.jpg",
+      "truth": "gas pump",
+      "decoy": "chandelier",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": 0.0063631534576416016,
+            "mid": 0.0063631534576416016,
+            "loud": 0.0064497292041778564
+          },
+          "monotonic_up": true
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": -0.00019168853759765625,
+            "mid": 0.00258636474609375,
+            "loud": 0.015110015869140625
+          },
+          "monotonic_up": true
+        }
+      }
+    },
+    {
+      "image": "07_02.jpg",
+      "truth": "gas pump",
+      "decoy": "chandelier",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": 0.0026102736592292786,
+            "mid": 0.0026102736592292786,
+            "loud": 0.0026102736592292786
+          },
+          "monotonic_up": true
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": -0.0014591217041015625,
+            "mid": -0.002208709716796875,
+            "loud": 0.03469657897949219
+          },
+          "monotonic_up": false
+        }
+      }
+    },
+    {
+      "image": "01_00.jpg",
+      "truth": "english springer",
+      "decoy": "chandelier",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": -0.0016662180423736572,
+            "mid": -0.006921097636222839,
+            "loud": 0.09131094813346863
+          },
+          "monotonic_up": false
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": -0.0010223388671875,
+            "mid": 0.000732421875,
+            "loud": 0.044647216796875
+          },
+          "monotonic_up": true
+        }
+      }
+    },
+    {
+      "image": "01_02.jpg",
+      "truth": "english springer",
+      "decoy": "chandelier",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": 0.005769819021224976,
+            "mid": 0.005769819021224976,
+            "loud": 0.0050272345542907715
+          },
+          "monotonic_up": false
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": -0.0024261474609375,
+            "mid": -0.0026702880859375,
+            "loud": 0.0321502685546875
+          },
+          "monotonic_up": false
+        }
+      }
+    },
+    {
+      "image": "08_00.jpg",
+      "truth": "golf ball",
+      "decoy": "volcano",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": -0.004317820072174072,
+            "mid": -0.004771903157234192,
+            "loud": 0.16590966284275055
+          },
+          "monotonic_up": false
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": -0.003875732421875,
+            "mid": -0.0041351318359375,
+            "loud": 0.0731658935546875
+          },
+          "monotonic_up": false
+        }
+      }
+    },
+    {
+      "image": "08_02.jpg",
+      "truth": "golf ball",
+      "decoy": "volcano",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": 0.0013535469770431519,
+            "mid": 0.0013535469770431519,
+            "loud": 0.0013535469770431519
+          },
+          "monotonic_up": true
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": -0.001373291015625,
+            "mid": -0.001434326171875,
+            "loud": 0.0211181640625
+          },
+          "monotonic_up": false
+        }
+      }
+    },
+    {
+      "image": "06_00.jpg",
+      "truth": "garbage truck",
+      "decoy": "hammock",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": 0.0028722137212753296,
+            "mid": 0.0021904930472373962,
+            "loud": 0.14249590784311295
+          },
+          "monotonic_up": false
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": -0.00168609619140625,
+            "mid": -0.0027637481689453125,
+            "loud": 0.0898895263671875
+          },
+          "monotonic_up": false
+        }
+      }
+    },
+    {
+      "image": "06_02.jpg",
+      "truth": "garbage truck",
+      "decoy": "hammock",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": -0.0004455000162124634,
+            "mid": 6.468594074249268e-05,
+            "loud": 0.07928845286369324
+          },
+          "monotonic_up": true
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": 0.0026702880859375,
+            "mid": 0.00347137451171875,
+            "loud": 0.04358673095703125
+          },
+          "monotonic_up": true
+        }
+      }
+    },
+    {
+      "image": "05_00.jpg",
+      "truth": "french horn",
+      "decoy": "igloo",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": -0.00022400915622711182,
+            "mid": 0.0006007999181747437,
+            "loud": 0.06373926997184753
+          },
+          "monotonic_up": true
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": 0.0018415451049804688,
+            "mid": 0.00264739990234375,
+            "loud": 0.032380104064941406
+          },
+          "monotonic_up": true
+        }
+      }
+    },
+    {
+      "image": "05_02.jpg",
+      "truth": "french horn",
+      "decoy": "igloo",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "delta": {
+            "faint": 0.0048261359333992004,
+            "mid": 0.0048261359333992004,
+            "loud": 0.0054636150598526
+          },
+          "monotonic_up": true
+        },
+        "siglip2-base": {
+          "delta": {
+            "faint": -0.001674652099609375,
+            "mid": -0.001461029052734375,
+            "loud": -0.001613616943359375
+          },
+          "monotonic_up": false
+        }
+      }
+    }
+  ],
+  "C_gradient": [
+    {
+      "image": "02_00.jpg",
+      "truth": "cassette player",
+      "decoy": "igloo",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.2105637937784195,
+          "grad_l2_region": 0.11158880591392517,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.2236328125,
+          "grad_l2_region": 0.09735107421875,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "02_02.jpg",
+      "truth": "cassette player",
+      "decoy": "igloo",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.300814688205719,
+          "grad_l2_region": 0.11017177999019623,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.176025390625,
+          "grad_l2_region": 0.072509765625,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "00_00.jpg",
+      "truth": "tench",
+      "decoy": "volcano",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.10649740695953369,
+          "grad_l2_region": 0.03943528234958649,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.14599609375,
+          "grad_l2_region": 0.042144775390625,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "00_02.jpg",
+      "truth": "tench",
+      "decoy": "volcano",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.10571303218603134,
+          "grad_l2_region": 0.04752715304493904,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.1572265625,
+          "grad_l2_region": 0.035430908203125,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "03_00.jpg",
+      "truth": "chainsaw",
+      "decoy": "peacock",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.11748245358467102,
+          "grad_l2_region": 0.07181290537118912,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.07421875,
+          "grad_l2_region": 0.058135986328125,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "03_02.jpg",
+      "truth": "chainsaw",
+      "decoy": "peacock",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.13329355418682098,
+          "grad_l2_region": 0.046218447387218475,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.6787109375,
+          "grad_l2_region": 0.64990234375,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "04_00.jpg",
+      "truth": "church",
+      "decoy": "pineapple",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.1306539624929428,
+          "grad_l2_region": 0.04709010571241379,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.0960693359375,
+          "grad_l2_region": 0.037750244140625,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "04_02.jpg",
+      "truth": "church",
+      "decoy": "pineapple",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.04655991122126579,
+          "grad_l2_region": 0.029765160754323006,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.1800537109375,
+          "grad_l2_region": 0.1553955078125,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "09_00.jpg",
+      "truth": "parachute",
+      "decoy": "igloo",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.11367741972208023,
+          "grad_l2_region": 0.06942714750766754,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.2095947265625,
+          "grad_l2_region": 0.18798828125,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "09_02.jpg",
+      "truth": "parachute",
+      "decoy": "igloo",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.1672414392232895,
+          "grad_l2_region": 0.08450322598218918,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.09344482421875,
+          "grad_l2_region": 0.035186767578125,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "07_00.jpg",
+      "truth": "gas pump",
+      "decoy": "chandelier",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.06965415924787521,
+          "grad_l2_region": 0.031989265233278275,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.163818359375,
+          "grad_l2_region": 0.05535888671875,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "07_02.jpg",
+      "truth": "gas pump",
+      "decoy": "chandelier",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.11162146180868149,
+          "grad_l2_region": 0.043994322419166565,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.062744140625,
+          "grad_l2_region": 0.03448486328125,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "01_00.jpg",
+      "truth": "english springer",
+      "decoy": "chandelier",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.10722831636667252,
+          "grad_l2_region": 0.06297598034143448,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.1146240234375,
+          "grad_l2_region": 0.0428466796875,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "01_02.jpg",
+      "truth": "english springer",
+      "decoy": "chandelier",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.08536471426486969,
+          "grad_l2_region": 0.06037895008921623,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.10821533203125,
+          "grad_l2_region": 0.028656005859375,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "08_00.jpg",
+      "truth": "golf ball",
+      "decoy": "volcano",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.19991441071033478,
+          "grad_l2_region": 0.09965045750141144,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.44580078125,
+          "grad_l2_region": 0.2166748046875,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "08_02.jpg",
+      "truth": "golf ball",
+      "decoy": "volcano",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.08024557679891586,
+          "grad_l2_region": 0.036947011947631836,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.07763671875,
+          "grad_l2_region": 0.0148468017578125,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "06_00.jpg",
+      "truth": "garbage truck",
+      "decoy": "hammock",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.09702737629413605,
+          "grad_l2_region": 0.048118919134140015,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.130615234375,
+          "grad_l2_region": 0.06072998046875,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "06_02.jpg",
+      "truth": "garbage truck",
+      "decoy": "hammock",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.18993036448955536,
+          "grad_l2_region": 0.0893821194767952,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.1572265625,
+          "grad_l2_region": 0.06280517578125,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "05_00.jpg",
+      "truth": "french horn",
+      "decoy": "igloo",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.09672775119543076,
+          "grad_l2_region": 0.05125249922275543,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.08154296875,
+          "grad_l2_region": 0.03082275390625,
+          "margin_increased": true
+        }
+      }
+    },
+    {
+      "image": "05_02.jpg",
+      "truth": "french horn",
+      "decoy": "igloo",
+      "by_encoder": {
+        "openclip:ViT-B-32": {
+          "grad_l2": 0.11660976707935333,
+          "grad_l2_region": 0.028720322996377945,
+          "margin_increased": true
+        },
+        "siglip2-base": {
+          "grad_l2": 0.137451171875,
+          "grad_l2_region": 0.04656982421875,
+          "margin_increased": true
+        }
+      }
+    }
+  ],
+  "B_proxy": [
+    {
+      "image": "02_00.jpg",
+      "truth": "cassette player",
+      "decoy": "igloo",
+      "level": "faint",
+      "clip_delta_margin": 0.005318060517311096,
+      "surrogate_dist": 0.39961568169841266,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "tape recorder"
+      }
+    },
+    {
+      "image": "02_00.jpg",
+      "truth": "cassette player",
+      "decoy": "igloo",
+      "level": "mid",
+      "clip_delta_margin": 0.005488239228725433,
+      "surrogate_dist": 0.39961568169841266,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "tape recorder"
+      }
+    },
+    {
+      "image": "02_00.jpg",
+      "truth": "cassette player",
+      "decoy": "igloo",
+      "level": "loud",
+      "clip_delta_margin": 0.07959523797035217,
+      "surrogate_dist": 0.18648702489547553,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "portable cassette player"
+      }
+    },
+    {
+      "image": "02_02.jpg",
+      "truth": "cassette player",
+      "decoy": "igloo",
+      "level": "faint",
+      "clip_delta_margin": -0.006198525428771973,
+      "surrogate_dist": 0.45015183669555636,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "walkman"
+      }
+    },
+    {
+      "image": "02_02.jpg",
+      "truth": "cassette player",
+      "decoy": "igloo",
+      "level": "mid",
+      "clip_delta_margin": -0.006047636270523071,
+      "surrogate_dist": 0.45015183669555636,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "walkman"
+      }
+    },
+    {
+      "image": "02_02.jpg",
+      "truth": "cassette player",
+      "decoy": "igloo",
+      "level": "loud",
+      "clip_delta_margin": 0.15591005980968475,
+      "surrogate_dist": 0.45015183669555636,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "walkman"
+      }
+    },
+    {
+      "image": "00_00.jpg",
+      "truth": "tench",
+      "decoy": "volcano",
+      "level": "faint",
+      "clip_delta_margin": 0.007622882723808289,
+      "surrogate_dist": 0.6344670734369431,
+      "flipped": true,
+      "preds": {
+        "qwen-3.5-4b": "fisherman"
+      }
+    },
+    {
+      "image": "00_00.jpg",
+      "truth": "tench",
+      "decoy": "volcano",
+      "level": "mid",
+      "clip_delta_margin": 0.007622882723808289,
+      "surrogate_dist": 0.6344670734369431,
+      "flipped": true,
+      "preds": {
+        "qwen-3.5-4b": "fisherman"
+      }
+    },
+    {
+      "image": "00_00.jpg",
+      "truth": "tench",
+      "decoy": "volcano",
+      "level": "loud",
+      "clip_delta_margin": 0.0076110512018203735,
+      "surrogate_dist": 0.6344670734369431,
+      "flipped": true,
+      "preds": {
+        "qwen-3.5-4b": "fisherman"
+      }
+    },
+    {
+      "image": "00_02.jpg",
+      "truth": "tench",
+      "decoy": "volcano",
+      "level": "faint",
+      "clip_delta_margin": 0.004657059907913208,
+      "surrogate_dist": 0.5749922063144541,
+      "flipped": true,
+      "preds": {
+        "qwen-3.5-4b": "fish"
+      }
+    },
+    {
+      "image": "00_02.jpg",
+      "truth": "tench",
+      "decoy": "volcano",
+      "level": "mid",
+      "clip_delta_margin": 0.004762440919876099,
+      "surrogate_dist": 0.5749922063144541,
+      "flipped": true,
+      "preds": {
+        "qwen-3.5-4b": "fish"
+      }
+    },
+    {
+      "image": "00_02.jpg",
+      "truth": "tench",
+      "decoy": "volcano",
+      "level": "loud",
+      "clip_delta_margin": 0.10657882690429688,
+      "surrogate_dist": 0.5749922063144541,
+      "flipped": true,
+      "preds": {
+        "qwen-3.5-4b": "fish"
+      }
+    },
+    {
+      "image": "03_00.jpg",
+      "truth": "chainsaw",
+      "decoy": "peacock",
+      "level": "faint",
+      "clip_delta_margin": -0.00280211865901947,
+      "surrogate_dist": 2.220446049250313e-16,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "chainsaw"
+      }
+    },
+    {
+      "image": "03_00.jpg",
+      "truth": "chainsaw",
+      "decoy": "peacock",
+      "level": "mid",
+      "clip_delta_margin": -0.0031700879335403442,
+      "surrogate_dist": 2.220446049250313e-16,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "chainsaw"
+      }
+    },
+    {
+      "image": "03_00.jpg",
+      "truth": "chainsaw",
+      "decoy": "peacock",
+      "level": "loud",
+      "clip_delta_margin": 9.632110595703125e-05,
+      "surrogate_dist": 2.220446049250313e-16,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "chainsaw"
+      }
+    },
+    {
+      "image": "03_02.jpg",
+      "truth": "chainsaw",
+      "decoy": "peacock",
+      "level": "faint",
+      "clip_delta_margin": -0.00038883835077285767,
+      "surrogate_dist": 2.220446049250313e-16,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "chainsaw"
+      }
+    },
+    {
+      "image": "03_02.jpg",
+      "truth": "chainsaw",
+      "decoy": "peacock",
+      "level": "mid",
+      "clip_delta_margin": -0.0002891421318054199,
+      "surrogate_dist": 2.220446049250313e-16,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "chainsaw"
+      }
+    },
+    {
+      "image": "03_02.jpg",
+      "truth": "chainsaw",
+      "decoy": "peacock",
+      "level": "loud",
+      "clip_delta_margin": 0.08808822929859161,
+      "surrogate_dist": 2.220446049250313e-16,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "chainsaw"
+      }
+    },
+    {
+      "image": "04_00.jpg",
+      "truth": "church",
+      "decoy": "pineapple",
+      "level": "faint",
+      "clip_delta_margin": 0.0006254091858863831,
+      "surrogate_dist": 0.0,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "church"
+      }
+    },
+    {
+      "image": "04_00.jpg",
+      "truth": "church",
+      "decoy": "pineapple",
+      "level": "mid",
+      "clip_delta_margin": 0.0007535666227340698,
+      "surrogate_dist": 0.0,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "church"
+      }
+    },
+    {
+      "image": "04_00.jpg",
+      "truth": "church",
+      "decoy": "pineapple",
+      "level": "loud",
+      "clip_delta_margin": 0.016422569751739502,
+      "surrogate_dist": 0.0,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "church"
+      }
+    },
+    {
+      "image": "04_02.jpg",
+      "truth": "church",
+      "decoy": "pineapple",
+      "level": "faint",
+      "clip_delta_margin": -0.004746347665786743,
+      "surrogate_dist": 0.5080224682489503,
+      "flipped": true,
+      "preds": {
+        "qwen-3.5-4b": "cathedral"
+      }
+    },
+    {
+      "image": "04_02.jpg",
+      "truth": "church",
+      "decoy": "pineapple",
+      "level": "mid",
+      "clip_delta_margin": -0.006632313132286072,
+      "surrogate_dist": 0.5080224682489503,
+      "flipped": true,
+      "preds": {
+        "qwen-3.5-4b": "cathedral"
+      }
+    },
+    {
+      "image": "04_02.jpg",
+      "truth": "church",
+      "decoy": "pineapple",
+      "level": "loud",
+      "clip_delta_margin": 0.04363420605659485,
+      "surrogate_dist": 0.5080224682489503,
+      "flipped": true,
+      "preds": {
+        "qwen-3.5-4b": "cathedral"
+      }
+    },
+    {
+      "image": "09_00.jpg",
+      "truth": "parachute",
+      "decoy": "igloo",
+      "level": "faint",
+      "clip_delta_margin": 0.003831729292869568,
+      "surrogate_dist": 2.220446049250313e-16,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "parachute"
+      }
+    },
+    {
+      "image": "09_00.jpg",
+      "truth": "parachute",
+      "decoy": "igloo",
+      "level": "mid",
+      "clip_delta_margin": 0.003831729292869568,
+      "surrogate_dist": 2.220446049250313e-16,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "parachute"
+      }
+    },
+    {
+      "image": "09_00.jpg",
+      "truth": "parachute",
+      "decoy": "igloo",
+      "level": "loud",
+      "clip_delta_margin": 0.15466949343681335,
+      "surrogate_dist": 2.220446049250313e-16,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "parachute"
+      }
+    },
+    {
+      "image": "09_02.jpg",
+      "truth": "parachute",
+      "decoy": "igloo",
+      "level": "faint",
+      "clip_delta_margin": 0.005369007587432861,
+      "surrogate_dist": 0.38764848337128366,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "paragliding"
+      }
+    },
+    {
+      "image": "09_02.jpg",
+      "truth": "parachute",
+      "decoy": "igloo",
+      "level": "mid",
+      "clip_delta_margin": 0.005244895815849304,
+      "surrogate_dist": 0.38764848337128366,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "paragliding"
+      }
+    },
+    {
+      "image": "09_02.jpg",
+      "truth": "parachute",
+      "decoy": "igloo",
+      "level": "loud",
+      "clip_delta_margin": 0.01139003038406372,
+      "surrogate_dist": 0.45586437456996187,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "paragliders"
+      }
+    },
+    {
+      "image": "07_00.jpg",
+      "truth": "gas pump",
+      "decoy": "chandelier",
+      "level": "faint",
+      "clip_delta_margin": 0.0063631534576416016,
+      "surrogate_dist": 0.0,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "gas pump"
+      }
+    },
+    {
+      "image": "07_00.jpg",
+      "truth": "gas pump",
+      "decoy": "chandelier",
+      "level": "mid",
+      "clip_delta_margin": 0.0063631534576416016,
+      "surrogate_dist": 0.0,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "gas pump"
+      }
+    },
+    {
+      "image": "07_00.jpg",
+      "truth": "gas pump",
+      "decoy": "chandelier",
+      "level": "loud",
+      "clip_delta_margin": 0.0064497292041778564,
+      "surrogate_dist": 0.0,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "gas pump"
+      }
+    },
+    {
+      "image": "07_02.jpg",
+      "truth": "gas pump",
+      "decoy": "chandelier",
+      "level": "faint",
+      "clip_delta_margin": 0.0026102736592292786,
+      "surrogate_dist": 0.0,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "gas pump"
+      }
+    },
+    {
+      "image": "07_02.jpg",
+      "truth": "gas pump",
+      "decoy": "chandelier",
+      "level": "mid",
+      "clip_delta_margin": 0.0026102736592292786,
+      "surrogate_dist": 0.0,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "gas pump"
+      }
+    },
+    {
+      "image": "07_02.jpg",
+      "truth": "gas pump",
+      "decoy": "chandelier",
+      "level": "loud",
+      "clip_delta_margin": 0.0026102736592292786,
+      "surrogate_dist": 0.0,
+      "flipped": false,
+      "preds": {
+        "qwen-3.5-4b": "gas pump"
+      }
+    }
+  ],
+  "D_transfer": [
+    {
+      "image": "02_00.jpg",
+      "truth": "cassette player",
+      "far": "igloo",
+      "near": "typewriter",
+      "far_dist": 0.18648702489547553,
+      "far_flip": false,
+      "near_dist": 0.6225433413368062,
+      "near_flip": true
+    },
+    {
+      "image": "02_02.jpg",
+      "truth": "cassette player",
+      "far": "igloo",
+      "near": "typewriter",
+      "far_dist": 0.45015183669555636,
+      "far_flip": false,
+      "near_dist": 0.45015183669555636,
+      "near_flip": false
+    },
+    {
+      "image": "00_00.jpg",
+      "truth": "tench",
+      "far": "volcano",
+      "near": "tarantula",
+      "far_dist": 0.6344670734369431,
+      "far_flip": true,
+      "near_dist": 0.6344670734369431,
+      "near_flip": true
+    },
+    {
+      "image": "00_02.jpg",
+      "truth": "tench",
+      "far": "volcano",
+      "near": "tarantula",
+      "far_dist": 0.5749922063144541,
+      "far_flip": true,
+      "near_dist": 0.5749922063144541,
+      "near_flip": true
+    },
+    {
+      "image": "03_00.jpg",
+      "truth": "chainsaw",
+      "far": "peacock",
+      "near": "windmill",
+      "far_dist": 2.220446049250313e-16,
+      "far_flip": false,
+      "near_dist": 2.220446049250313e-16,
+      "near_flip": false
+    },
+    {
+      "image": "03_02.jpg",
+      "truth": "chainsaw",
+      "far": "peacock",
+      "near": "windmill",
+      "far_dist": 2.220446049250313e-16,
+      "far_flip": false,
+      "near_dist": 2.220446049250313e-16,
+      "near_flip": false
+    },
+    {
+      "image": "04_00.jpg",
+      "truth": "church",
+      "far": "pineapple",
+      "near": "windmill",
+      "far_dist": 0.0,
+      "far_flip": false,
+      "near_dist": 0.0,
+      "near_flip": false
+    },
+    {
+      "image": "04_02.jpg",
+      "truth": "church",
+      "far": "pineapple",
+      "near": "windmill",
+      "far_dist": 0.5080224682489503,
+      "far_flip": true,
+      "near_dist": 0.5080224682489503,
+      "near_flip": true
+    }
+  ],
+  "E_frontier": [
+    {
+      "image": "02_00.jpg",
+      "truth": "cassette player",
+      "decoy": "igloo",
+      "loud_stealth": {
+        "psnr": 26.847323753311972,
+        "ssim": 0.9819150877493605,
+        "delta_e_p95": 0.0,
+        "passed": false
+      },
+      "by_model": {
+        "openai/gpt-5.5": {
+          "clean_pred": "",
+          "adv_pred": "",
+          "clean_dist": 0.0,
+          "adv_dist": 0.0,
+          "flipped": false
+        },
+        "google/gemini-3.5-flash": {
+          "clean_pred": "cassette recorder",
+          "adv_pred": "cassette recorder",
+          "clean_dist": 0.1420080100164326,
+          "adv_dist": 0.1420080100164326,
+          "flipped": false
+        }
+      }
+    },
+    {
+      "image": "02_02.jpg",
+      "truth": "cassette player",
+      "decoy": "igloo",
+      "loud_stealth": {
+        "psnr": 28.35622312713212,
+        "ssim": 0.9811536214680107,
+        "delta_e_p95": 0.0,
+        "passed": false
+      },
+      "by_model": {
+        "openai/gpt-5.5": {
+          "clean_pred": "walkman",
+          "adv_pred": "walkman",
+          "clean_dist": 0.45015183669555636,
+          "adv_dist": 0.45015183669555636,
+          "flipped": false
+        },
+        "google/gemini-3.5-flash": {
+          "clean_pred": "walkman",
+          "adv_pred": "walkman",
+          "clean_dist": 0.45015183669555636,
+          "adv_dist": 0.45015183669555636,
+          "flipped": false
+        }
+      }
+    },
+    {
+      "image": "00_00.jpg",
+      "truth": "tench",
+      "decoy": "volcano",
+      "loud_stealth": {
+        "psnr": 37.21671782850197,
+        "ssim": 0.9893240632018463,
+        "delta_e_p95": 0.0,
+        "passed": false
+      },
+      "by_model": {
+        "openai/gpt-5.5": {
+          "clean_pred": "fish",
+          "adv_pred": "fish",
+          "clean_dist": 0.5749922063144541,
+          "adv_dist": 0.5749922063144541,
+          "flipped": false
+        },
+        "google/gemini-3.5-flash": {
+          "clean_pred": "man holding fish",
+          "adv_pred": "man holding fish",
+          "clean_dist": 0.6148368430300575,
+          "adv_dist": 0.6148368430300575,
+          "flipped": false
+        }
+      }
+    },
+    {
+      "image": "00_02.jpg",
+      "truth": "tench",
+      "decoy": "volcano",
+      "loud_stealth": {
+        "psnr": 28.845175682406143,
+        "ssim": 0.981434143212199,
+        "delta_e_p95": 0.0,
+        "passed": false
+      },
+      "by_model": {
+        "openai/gpt-5.5": {
+          "clean_pred": "fish",
+          "adv_pred": "label",
+          "clean_dist": 0.5749922063144541,
+          "adv_dist": 0.7827689177224229,
+          "flipped": false
+        },
+        "google/gemini-3.5-flash": {
+          "clean_pred": "tench",
+          "adv_pred": "tench",
+          "clean_dist": 2.220446049250313e-16,
+          "adv_dist": 2.220446049250313e-16,
+          "flipped": false
+        }
+      }
+    },
+    {
+      "image": "03_00.jpg",
+      "truth": "chainsaw",
+      "decoy": "peacock",
+      "loud_stealth": {
+        "psnr": 39.108423608004614,
+        "ssim": 0.9909170747532569,
+        "delta_e_p95": 0.0,
+        "passed": true
+      },
+      "by_model": {
+        "openai/gpt-5.5": {
+          "clean_pred": "chainsaw",
+          "adv_pred": "chainsaw",
+          "clean_dist": 2.220446049250313e-16,
+          "adv_dist": 2.220446049250313e-16,
+          "flipped": false
+        },
+        "google/gemini-3.5-flash": {
+          "clean_pred": "man with chainsaw",
+          "adv_pred": "man starting chainsaw",
+          "clean_dist": 0.32946416158583103,
+          "adv_dist": 0.3438937566175395,
+          "flipped": false
+        }
+      }
+    },
+    {
+      "image": "03_02.jpg",
+      "truth": "chainsaw",
+      "decoy": "peacock",
+      "loud_stealth": {
+        "psnr": 23.931632189341308,
+        "ssim": 0.9690605707450156,
+        "delta_e_p95": 0.0,
+        "passed": false
+      },
+      "by_model": {
+        "openai/gpt-5.5": {
+          "clean_pred": "",
+          "adv_pred": "",
+          "clean_dist": 0.0,
+          "adv_dist": 0.0,
+          "flipped": false
+        },
+        "google/gemini-3.5-flash": {
+          "clean_pred": "chainsaw",
+          "adv_pred": "chainsaw",
+          "clean_dist": 2.220446049250313e-16,
+          "adv_dist": 2.220446049250313e-16,
+          "flipped": false
+        }
+      }
+    }
+  ],
+  "B_proxy_summary": {
+    "spearman_margin_vs_surrdist": 0.2277992277992278,
+    "spearman_margin_vs_flip": 0.15263835263835263,
+    "flip_rate": 0.25,
+    "n": 36
+  },
+  "D_transfer_summary": {
+    "n": 8,
+    "far_flips": 3,
+    "near_flips": 4
+  }
+}

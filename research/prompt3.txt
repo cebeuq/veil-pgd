@@ -1,0 +1,28 @@
+You are Research Agent 3 of 3 on the veil-pgd project. FIRST read
+research/BRIEF.md, then PROJECT_MEMORY.md and the *.plan.md in the repo root, and READ
+src/veil_pgd/ properly (targets/, optimizer/, render/, pipeline.py, config.py).
+Use web search for model/VRAM facts and cite URLs; flag anything speculative.
+
+YOUR TOPIC: "Concrete engineering on OUR stack — getting ViT activations + gradients on
+klaus-3's 8 GB GPU and integrating with the existing code."
+Research and answer concretely:
+1. Blocking reality: our surrogates run via llama.cpp, which exposes NO activations and NO
+   gradients. To get ViT features/gradients we need the vision encoders in a framework that
+   does (HF transformers / PyTorch). Which OSS vision encoders should we host for white-box
+   access, and do they fit in 8 GB alongside what's already there? Options to evaluate:
+   standalone CLIP/OpenCLIP ViT, SigLIP / SigLIP2, Qwen2.5-VL / Qwen3-VL vision tower,
+   Gemma-3-4B vision tower, InternVL. Give VRAM numbers and cite model cards.
+2. Architecture: should white-box ViT work run as a NEW service on klaus-3 (PyTorch), on the
+   Mac CPU, or in the cloud? Propose the cleanest split given the existing FastAPI vision
+   service (:8090) and the Mac-orchestrator design. Define the HTTP/API surface for
+   "embed image", "grad wrt input region", "score decoy direction".
+3. Integration points in OUR code: exactly where a white-box optimizer would plug in relative
+   to the current TierA/TierB/pipeline. What can be reused (render/, stealth/, fitness/embed,
+   eval harness) vs what's new. Propose module names and a data flow.
+4. A phased build plan (P0 minimal white-box slice -> P1 RL/ES loop -> P2 ensemble + transfer
+   eval) with rough effort estimates, that a solo dev can execute on this hardware.
+
+DELIVERABLE: write your full report to research/agent3.md using the structure in BRIEF.md
+(TL;DR verdict, findings+citations, concrete recommendation for OUR stack, risks/uncertainty,
+first measurable milestone). Be concrete about files, ports, and VRAM.
+When done, print "AGENT3 DONE".

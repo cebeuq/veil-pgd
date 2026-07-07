@@ -1,0 +1,11 @@
+# Installed on klaus-3 (has CUDA GPU). NOT installed on the Mac.
+# Install torch matching the box's CUDA first, then the rest.
+torch
+open_clip_torch
+sentence-transformers
+lpips
+fastapi
+uvicorn[standard]
+python-multipart
+pillow
+numpy

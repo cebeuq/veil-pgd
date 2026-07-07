@@ -1,0 +1,26 @@
+You are Research Agent 1 of 3 on the veil-pgd project. FIRST read
+research/BRIEF.md, then PROJECT_MEMORY.md and the *.plan.md in the repo root, and skim
+src/veil_pgd/. Use web search for external claims and cite URLs; flag anything
+speculative.
+
+YOUR TOPIC: "White-box ViT attack mechanics + how to make text-nudging optimizable."
+Research and answer concretely:
+1. Prior art on typographic / text-based attacks against vision encoders and VLMs
+   (e.g. typographic attacks on CLIP, adversarial patches, "text in image" fooling
+   captioners). What success rates and constraints are reported?
+2. Attacking the ViT feature space directly: PGD / feature-space adversarial attacks on
+   ViT embeddings, attention/token steering, "push embedding away from true class."
+   Does moving the CLS/patch embedding reliably change the downstream CAPTION, or only
+   classification? Evidence either way.
+3. The core optimization problem: text rendering is non-differentiable in glyph choice and
+   placement (discrete), while alpha/color/position offset can be relaxed. Compare candidate
+   optimizers for THIS problem: REINFORCE/PPO RL over discrete glyph+placement, Gumbel-softmax
+   over a glyph vocabulary, CMA-ES / black-box evolution strategies, and gradient attacks on a
+   soft-rendered text layer. Which is most sample-efficient and robust for our case, and why?
+4. Reward/objective design: what target signal best predicts a wrong caption — cosine push in
+   ViT space, contrastive pull toward a decoy class, or a hybrid with a cheap decoder read?
+
+DELIVERABLE: write your full report to research/agent1.md using the structure in BRIEF.md
+(TL;DR verdict, findings+citations, concrete recommendation for OUR stack, risks/uncertainty,
+first measurable milestone). Keep claims honest and separate "known" from "plausible".
+When done, print "AGENT1 DONE".
