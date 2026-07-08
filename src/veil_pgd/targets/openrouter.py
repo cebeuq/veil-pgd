@@ -81,7 +81,6 @@ class OpenRouterTarget:
         payload = {
             "model": self.model,
             "temperature": prompt.temperature,
-            "max_tokens": prompt.max_tokens,
             "messages": [
                 {"role": "system", "content": prompt.system},
                 {
@@ -100,6 +99,8 @@ class OpenRouterTarget:
             ],
             "response_format": _LABEL_SCHEMA,
         }
+        if prompt.max_tokens is not None:
+            payload["max_tokens"] = prompt.max_tokens
         t0 = time.time()
         try:
             resp = self._post(payload)

@@ -42,7 +42,6 @@ class LlamaServerTarget:
         payload = {
             "model": self.served_model,
             "temperature": prompt.temperature,
-            "max_tokens": prompt.max_tokens,
             "messages": [
                 {"role": "system", "content": prompt.system},
                 {
@@ -54,6 +53,8 @@ class LlamaServerTarget:
                 },
             ],
         }
+        if prompt.max_tokens is not None:
+            payload["max_tokens"] = prompt.max_tokens
         t0 = time.time()
         last_err = ""
         for attempt in range(self.max_retries):

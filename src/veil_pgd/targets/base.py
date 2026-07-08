@@ -31,7 +31,10 @@ class LabelPrompt:
         "If uncertain, still give your single best guess."
     )
     user: str = 'Return {"label": "<main subject>"}.'
-    max_tokens: int = 24
+    # None = do not cap output length. Reasoning models (e.g. GPT-5.5) can spend a
+    # small cap entirely on hidden reasoning and return no visible label, which shows
+    # up as an empty answer rather than a real one, so we leave this unset by default.
+    max_tokens: int | None = None
     temperature: float = 0.0
 
 

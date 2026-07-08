@@ -22,13 +22,27 @@ from PIL import Image
 
 from ensemble.attack import AttackCfg, attack_image
 from ensemble.encoders import (ABLATION_TRAIN, DEFAULT_HELDOUT, DEFAULT_TRAIN,
-                               FULL_TRAIN, load_encoder)
+                               FULL_TRAIN, V02_HELDOUT, V02_TRAIN,
+                               V021_ATTACK, V021_ATTACK_BASE, V021_ATTACK_GIANTS,
+                               V021_HELDOUT, load_encoder)
 
-DECOYS = {
+# v0.1 (non-Imagenette) decoys — kept only for reference / --train full reproduction.
+DECOYS_V01 = {
     "cassette player": "jellyfish", "tench": "steam locomotive", "church": "jellyfish",
     "chainsaw": "peacock", "english springer": "cassette player",
     "french horn": "jellyfish", "garbage truck": "sunflower", "gas pump": "banana",
     "golf ball": "volcano", "parachute": "octopus",
+}
+
+# v0.2 decoys are WITHIN Imagenette (reciprocal far pairs) so feature towers get an
+# image-feature centroid target (M4) from the exemplar pool, and contrastive text +
+# feature steering pull the SAME decoy direction. Semantically far within the 10 classes.
+DECOYS = {
+    "tench": "church", "church": "tench",
+    "english springer": "gas pump", "gas pump": "english springer",
+    "cassette player": "parachute", "parachute": "cassette player",
+    "chain saw": "golf ball", "golf ball": "chain saw",
+    "french horn": "garbage truck", "garbage truck": "french horn",
 }
 
 
@@ -54,11 +68,22 @@ def tensor_to_pil(x: torch.Tensor) -> Image.Image:
 
 
 @torch.no_grad()
-def margin(enc, img: Image.Image, truth: str, decoy: str) -> float:
+def margin(enc, img: Image.Image, truth: str, decoy: str, centroids=None) -> float:
+    """Decoy-minus-truth similarity margin (higher = more fooled toward decoy).
+
+    Contrastive encoders use text-tower label embeddings; feature towers use the
+    decoy/truth image-feature centroids (M4) when available.
+    """
     x = to_tensor(img)
-    f = enc.image_feat(x)
-    t = enc.text_feat([truth, decoy])
-    return float(((f @ t[1:2].T) - (f @ t[0:1].T)).item())
+    f = enc.image_feat(x).float()
+    if enc.kind == "contrastive":
+        t = enc.text_feat([truth, decoy]).float()
+        return float(((f @ t[1:2].T) - (f @ t[0:1].T)).item())
+    cts = centroids.get(enc.name) if centroids else None
+    if not cts or decoy not in cts or truth not in cts:
+        return float("nan")
+    c_d, c_t = cts[decoy].float(), cts[truth].float()
+    return float(((f @ c_d.T) - (f @ c_t.T)).item())
 
 
 def main():
@@ -70,8 +95,20 @@ def main():
     ap.add_argument("--eps", type=float, default=12.0, help="L-inf in /255")
     ap.add_argument("--subset", type=int, default=4)
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--train", default="default", choices=["default", "ablation", "full"],
-                    help="'ablation' adds 2 timm VLM towers; 'full' also adds the 3 modern-LLM towers")
+    ap.add_argument("--train", default="default",
+                    choices=["default", "ablation", "full", "v0.2", "v0.2.1",
+                             "v0.2.1-base", "v0.2.1-giants"],
+                    help="'ablation' adds 2 timm VLM towers; 'full' also adds the 3 "
+                         "modern-LLM towers; 'v0.2' cross-arch split w/ M4 centroids; "
+                         "'v0.2.1' ADOPTED = full 13-tower v0.1 ensemble + M4 + never-trained "
+                         "cross-arch judges (C-RADIO, Qwen3-VL); 'v0.2.1-giants' adds the "
+                         "ablation-rejected SigLIP2-giant + MetaCLIP2-H")
+    ap.add_argument("--exemplars", default="examples/exemplars",
+                    help="dir of per-class exemplar images for M4 feature-tower targets")
+    ap.add_argument("--no-feature-target", action="store_true",
+                    help="ablate M4: feature towers use repel-only (still SCORED via centroids)")
+    ap.add_argument("--decoys", default="v0.2", choices=["v0.1", "v0.2"],
+                    help="v0.2 = reciprocal Imagenette; v0.1 = original jellyfish-style decoys")
     # transfer/stealth levers (defaults off = plain momentum-PGD)
     ap.add_argument("--grad-norm", action="store_true", help="per-encoder unit-L2 grad agg")
     ap.add_argument("--vmi-n", type=int, default=0, help="VMI neighbor samples (0=off)")
@@ -102,13 +139,29 @@ def main():
         step = max(1, len(rows) // args.limit)
         rows = rows[::step][:args.limit]
 
-    train_names = {"full": FULL_TRAIN, "ablation": ABLATION_TRAIN}.get(args.train, DEFAULT_TRAIN)
+    train_names = {"full": FULL_TRAIN, "ablation": ABLATION_TRAIN,
+                   "v0.2": V02_TRAIN, "v0.2.1": V021_ATTACK,
+                   "v0.2.1-base": V021_ATTACK_BASE,
+                   "v0.2.1-giants": V021_ATTACK_GIANTS}.get(args.train, DEFAULT_TRAIN)
+    m4_trains = ("v0.2", "v0.2.1", "v0.2.1-base", "v0.2.1-giants")
+    held_names = (V021_HELDOUT if args.train in ("v0.2.1", "v0.2.1-base", "v0.2.1-giants")
+                  else V02_HELDOUT if args.train == "v0.2" else DEFAULT_HELDOUT)
     log(f"loading TRAIN encoders ({args.train}): {train_names}")
     train = [load_encoder(n) for n in train_names]
-    log(f"loading HELD-OUT encoders: {DEFAULT_HELDOUT}")
-    held = [load_encoder(n) for n in DEFAULT_HELDOUT]
+    log(f"loading HELD-OUT encoders: {held_names}")
+    held = [load_encoder(n) for n in held_names]
     torch.cuda.synchronize()
     log(f"VRAM after load: {torch.cuda.memory_allocated()/1e9:.1f} GB")
+
+    # M4: per-encoder class feature centroids for feature-tower decoy steering + scoring.
+    centroids = None
+    has_feature = any(e.kind != "contrastive" for e in train + held)
+    if args.train in m4_trains and has_feature:
+        from ensemble.targets import compute_centroids
+        log(f"computing feature-tower centroids from exemplars: {args.exemplars}")
+        centroids = compute_centroids(train + held, args.exemplars, log=log)
+    # centroids drive SCORING always; M4 ablation only removes them from the attack.
+    attack_centroids = None if args.no_feature_target else centroids
 
     cfg = AttackCfg(
         eps=args.eps / 255, steps=args.steps, subset=args.subset,
@@ -128,10 +181,12 @@ def main():
             log(f"skip missing {fp}")
             continue
         img = Image.open(fp).convert("RGB")
-        decoy = DECOYS.get(truth, "jellyfish")
+        decoy_map = DECOYS_V01 if args.decoys == "v0.1" else DECOYS
+        decoy = decoy_map.get(truth, "jellyfish")
         t0 = time.time()
         x_clean = to_tensor(img)
-        adv = attack_image(x_clean, truth, decoy, train, cfg, lpips_fn=lpips_fn)
+        adv = attack_image(x_clean, truth, decoy, train, cfg,
+                           lpips_fn=lpips_fn, centroids=attack_centroids)
         adv_img = tensor_to_pil(adv)
         adv_img.save(out / "adv" / f"{fp.stem}.png")
         adv_jpeg = jpeg(adv_img, 85)
@@ -142,13 +197,15 @@ def main():
             rec["stealth"] = stealth_metrics(adv, x_clean, lpips_fn)
         for grp, encs in (("train", train), ("heldout", held)):
             for enc in encs:
-                if enc.kind != "contrastive":   # feature towers have no text margin
+                # feature towers score via M4 centroids; skip only if no centroid target
+                if enc.kind != "contrastive" and centroids is None:
                     continue
-                rec[grp][enc.name] = {
-                    "clean": round(margin(enc, img, truth, decoy), 3),
-                    "adv": round(margin(enc, adv_img, truth, decoy), 3),
-                    "adv_jpeg": round(margin(enc, adv_jpeg, truth, decoy), 3),
-                }
+                mc = round(margin(enc, img, truth, decoy, centroids), 3)
+                ma = round(margin(enc, adv_img, truth, decoy, centroids), 3)
+                mj = round(margin(enc, adv_jpeg, truth, decoy, centroids), 3)
+                if mc != mc or ma != ma or mj != mj:   # NaN -> no target, skip
+                    continue
+                rec[grp][enc.name] = {"clean": mc, "adv": ma, "adv_jpeg": mj}
 
         def flips(grp):  # margin crosses 0 (decoy now beats truth) after JPEG
             v = rec[grp]

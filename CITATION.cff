@@ -8,8 +8,8 @@ abstract: >-
   pipelines derive semantically displaced captions, tags, and labels.
 authors:
   - alias: cebeuq
-version: "0.1"
-date-released: "2026-07-07"
+version: "0.2.1"
+date-released: "2026-07-08"
 license: LicenseRef-PolyForm-Noncommercial-1.0.0
 url: "https://huggingface.co/cebeuq/veil-pgd"
 repository-code: "https://huggingface.co/cebeuq/veil-pgd"

@@ -49,7 +49,7 @@ class AttackCfg:
     dct_keep: float = 1.0       # DCT low-pass keep-fraction (1.0 = off)
 
 
-def _legacy_grad(delta, x0, chosen, truth, decoy, clean_feat, cfg, rng):
+def _legacy_grad(delta, x0, chosen, truth, decoy, clean_feat, cfg, rng, centroids=None):
     """Plain aggregation: sum scalar losses, one backward, no per-encoder norm."""
     d = delta.detach().requires_grad_(True)
     total = torch.zeros((), device=x0.device)
@@ -57,7 +57,7 @@ def _legacy_grad(delta, x0, chosen, truth, decoy, clean_feat, cfg, rng):
         x_adv = (x0 + d).clamp(0, 1)
         x_t = apply_eot(x_adv, rng, strong=True)
         for enc in chosen:
-            total = total + encoder_loss(enc, x_t, truth, decoy, clean_feat, cfg)
+            total = total + encoder_loss(enc, x_t, truth, decoy, clean_feat, cfg, centroids)
     total = total / (len(chosen) * cfg.eot_samples)
     return torch.autograd.grad(total, d)[0].float()
 
@@ -76,8 +76,12 @@ def _unit(g):
 
 @torch.enable_grad()
 def attack_image(x0: torch.Tensor, truth: str, decoy: str, encoders: list,
-                 cfg: AttackCfg, lpips_fn=None) -> torch.Tensor:
-    """x0: (1,3,H,W) in [0,1] on cuda. Returns adversarial image in [0,1]."""
+                 cfg: AttackCfg, lpips_fn=None, centroids=None) -> torch.Tensor:
+    """x0: (1,3,H,W) in [0,1] on cuda. Returns adversarial image in [0,1].
+
+    centroids (optional, M4): dict[enc.name][class_word] -> feature centroid, used
+    to give feature (no-text) towers a targeted decoy/truth steering objective.
+    """
     from ensemble.perceptual import dct_lowpass
 
     rng = random.Random(cfg.seed)
@@ -99,8 +103,10 @@ def attack_image(x0: torch.Tensor, truth: str, decoy: str, encoders: list,
         def grad_fn(dl):
             if cfg.grad_norm:
                 return ensemble_grad(dl, x0, chosen, truth, decoy, clean_feat,
-                                     cfg, rng, lambda x, r: apply_eot(x, r, strong=True))
-            return _legacy_grad(dl, x0, chosen, truth, decoy, clean_feat, cfg, rng)
+                                     cfg, rng, lambda x, r: apply_eot(x, r, strong=True),
+                                     centroids=centroids)
+            return _legacy_grad(dl, x0, chosen, truth, decoy, clean_feat, cfg, rng,
+                                centroids=centroids)
 
         adv_grad = grad_fn(delta)
         if cfg.vmi_n > 0:

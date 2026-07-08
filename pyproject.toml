@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "veil-pgd"
-version = "0.1.0"
-description = "VEIL-PGD: Vision-Encoder Imperceptible Layer — low-visibility ensemble-PGD perturbations that protect public images from vision-language training-data ingestion."
+version = "0.2.1"
+description = "VEIL-PGD: Vision-Encoder Imperceptible Layer, low-visibility ensemble-PGD perturbations that protect public images from vision-language training-data ingestion."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "PolyForm-Noncommercial-1.0.0" }

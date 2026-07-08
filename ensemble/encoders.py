@@ -39,10 +39,15 @@ OPENCLIP_SPECS: dict[str, tuple[str, str]] = {
     "siglip-so400m-384": ("ViT-SO400M-14-SigLIP-384", "webli"),
     # MetaCLIP + DFN (different data curation)
     "metaclip-L14": ("ViT-L-14", "metaclip_fullcc"),
-    "dfn-H14-378": ("ViT-H-14-378", "dfn5b"),
-    "dfn-L14": ("ViT-L-14", "dfn2b"),
+    # DFN weights were trained with QuickGELU — use the canonical -quickgelu arch so the
+    # activation matches (plain arch silently loads GELU and corrupts the features).
+    "dfn-H14-378": ("ViT-H-14-378-quickgelu", "dfn5b"),
+    "dfn-L14": ("ViT-L-14-quickgelu", "dfn2b"),
     # ConvNeXt — a CNN, not a ViT (true architectural diversity)
     "convnext-xxl-laion2b": ("convnext_xxlarge", "laion2b_s34b_b82k_augreg"),
+    # v0.2.1 Tier-1 contrastive giants (differentiability-probed on klaus-1)
+    "siglip2-giant-384": ("ViT-gopt-16-SigLIP2-384", "webli"),           # largest public SigLIP2
+    "metaclip2-H-worldwide-378": ("ViT-H-14-worldwide-378", "metaclip2_worldwide"),  # newest Meta, multiling
 }
 
 # Default train/held-out split so transfer is measured on unseen architectures.
@@ -74,11 +79,68 @@ CUSTOM_SPECS: dict[str, tuple[str, str, str]] = {
     "moonvit-so400m": ("moonvit_loader", "load_moonvit", "image_feat_moonvit"),   # Kimi K2.7
     "internvit-300m-v2_5": ("internvit_loader", "load_internvit", "image_feat_internvit"),  # InternVL3.5
     "minimax-m3-vision": ("minimax_loader", "load_minimax", "image_feat_minimax"),  # MiniMax-M3
+    # v0.2.1 Tier-1 held-out judges (never attacked; cross-architecture on purpose):
+    #   agglomerative distillation of CLIP+SigLIP2+DINOv2+SAM ...
+    "c-radio-v3-h": ("cradio_loader", "load_cradio", "image_feat_cradio"),
+    #   ... and a real frontier VLM captioner tower (Qwen3-VL-8B vision).
+    "qwen3vl-8b-vision": ("qwen3vl_loader", "load_qwen3vl", "image_feat_qwen3vl"),
 }
 
 # Full train set: ablation set (contrastive + AIMv2/DINOv2) + the 3 modern-LLM towers.
 # This is the complete ensemble used for the v0.1 results.
 FULL_TRAIN = ABLATION_TRAIN + list(CUSTOM_SPECS)
+
+# --- v0.2 split (M1): the held-out set must contain architecture FAMILIES the train
+# set never sees, so "transfer" measures cross-architecture generalization rather than
+# CLIP-family self-similarity. Feature/VLM towers now sit in held-out too; with M4
+# decoy-image centroids we can score a real flip on them (adv closer to the decoy
+# centroid than the truth centroid), not just a contrastive text margin.
+V02_TRAIN = [
+    # contrastive core (8)
+    "clip-L14-openai", "clip-H14-laion2b", "clip-bigG14-laion2b",
+    "eva02-L14-336", "siglip2-L16-256", "siglip-so400m-384",
+    "metaclip-L14", "convnext-xxl-laion2b",
+    # feature / VLM towers kept in train
+    "aimv2-huge-336",            # SSL feature family (train)
+    "moonvit-so400m",            # VLM tower (Kimi)
+    "minimax-m3-vision",         # VLM tower (MiniMax-M3)
+]
+V02_HELDOUT = [
+    "dfn-H14-378", "dfn-L14", "siglip2-so400m-378",  # CLIP-family contrastive anchors
+    "dinov2-L-reg",              # SSL feature family NOT in train (cross-arch)
+    "internvit-300m-v2_5",       # VLM tower NOT in train (cross-arch)
+]
+
+# --- v0.2.1 split (ADOPTED): the v0.2 comparison showed moving DINOv2+InternViT OUT of the
+# attack (to serve as held-out) COST attack strength vs v0.1 (esp. on gpt-5.5, 20.7%->6.9%).
+# Fix: put the FULL v0.1 ensemble back in the ATTACK, and use SEPARATE never-trained encoders
+# as cross-arch JUDGES so measurement no longer cannibalizes the attack. This recovers gpt-5.5
+# to 20.7% and lifts pooled frontier flip to 38.8% (best of v0.1/v0.2/v0.2.1). See
+# research/v0_2_1_findings.md.
+#
+# The two Tier-1 contrastive giants (SigLIP2-giant, MetaCLIP2-H) were ablation-gated and
+# REJECTED — adding them to the attack hurt frontier (-3.0pp BOTH) and train margin
+# (-3.1pp, CI excludes 0) by diluting the per-step subset with near-CLIP clones. The adopted
+# attack therefore does NOT include them.
+V021_ATTACK = [
+    # contrastive core (8)
+    "clip-L14-openai", "clip-H14-laion2b", "clip-bigG14-laion2b",
+    "eva02-L14-336", "siglip2-L16-256", "siglip-so400m-384",
+    "metaclip-L14", "convnext-xxl-laion2b",
+    # feature / VLM towers (all back in the attack — recover v0.1 strength)
+    "aimv2-huge-336", "dinov2-L-reg",
+    "moonvit-so400m", "internvit-300m-v2_5", "minimax-m3-vision",
+]
+# Opt-in ablation arm: attack + the two REJECTED Tier-1 giants (kept only to reproduce the gate).
+V021_ATTACK_GIANTS = V021_ATTACK + ["siglip2-giant-384", "metaclip2-H-worldwide-378"]
+# Back-compat alias: the gate baseline == the adopted attack.
+V021_ATTACK_BASE = V021_ATTACK
+# Held-out JUDGES: never in any attack set. Cross-architecture on purpose.
+V021_HELDOUT = [
+    "dfn-H14-378", "dfn-L14",     # CLIP-family contrastive anchors
+    "c-radio-v3-h",               # agglomerative (CLIP+SigLIP2+DINOv2+SAM) — max-diversity judge
+    "qwen3vl-8b-vision",          # real frontier VLM captioner tower — the closest open proxy
+]
 
 # Architectural family per encoder — used by stratified subset sampling so a
 # single PGD step can't be dominated by near-clones (e.g. all OpenAI-style ViTs).
@@ -94,6 +156,9 @@ FAMILY: dict[str, str] = {
     "aimv2-huge-336": "aimv2", "dinov2-L-reg": "dinov2",
     "moonvit-so400m": "moonvit", "internvit-300m-v2_5": "internvit",
     "minimax-m3-vision": "minimax",
+    # v0.2.1 Tier-1
+    "siglip2-giant-384": "siglip", "metaclip2-H-worldwide-378": "metaclip2",
+    "c-radio-v3-h": "radio", "qwen3vl-8b-vision": "qwen3vl",
 }
 
 
@@ -152,8 +217,9 @@ def load_openclip(name: str, dtype=torch.float16) -> Encoder:
     import open_clip
 
     arch, tag = OPENCLIP_SPECS[name]
-    # OpenAI + MetaCLIP weights were trained with QuickGELU; force it to match.
-    force_qgelu = tag in ("openai", "metaclip_400m", "metaclip_fullcc")
+    # OpenAI + MetaCLIP + DFN weights were trained with QuickGELU; force it to match
+    # (DFN also uses a -quickgelu arch name, but keep the flag for belt-and-suspenders).
+    force_qgelu = tag in ("openai", "metaclip_400m", "metaclip_fullcc", "dfn2b", "dfn5b")
     model, _, preprocess = open_clip.create_model_and_transforms(
         arch, pretrained=tag, force_quick_gelu=force_qgelu)
     model = model.to(_DEVICE, dtype=dtype).eval()
