@@ -99,12 +99,12 @@ Held-out judges (never attacked):
 
 ### 3.2 Objective
 
-Let \( f \) be the L2-normalized embedding of the perturbed image and \( f_\text{clean} \)
-the embedding of the clean image. For a contrastive encoder, let \( e_\text{truth} \) and
-\( e_\text{decoy} \) be the text embeddings of the true and decoy labels. The per-encoder
+Let $f$ be the L2-normalized embedding of the perturbed image and $f_\text{clean}$
+the embedding of the clean image. For a contrastive encoder, let $e_\text{truth}$ and
+$e_\text{decoy}$ be the text embeddings of the true and decoy labels. The per-encoder
 loss combines a targeted term that pulls the image toward the decoy and away from the
 truth, and an untargeted repel term that pushes the image off its clean representation,
-weighted by \( w_t \) and \( w_r \):
+weighted by $w_t$ and $w_r$:
 
 $$
 \mathcal{L}_\text{contrastive} =
@@ -113,9 +113,9 @@ w_t \big[\cos(f, e_\text{decoy}) - \cos(f, e_\text{truth})\big]
 $$
 
 Feature-only towers have no text tower, so a text direction is not available. We instead
-give each of them a decoy target computed from images. For a class \( c \) and encoder
-\( g \), the centroid is the mean L2-normalized embedding of a set of exemplar images
-\( X_c \) of that class,
+give each of them a decoy target computed from images. For a class $c$ and encoder
+$g$, the centroid is the mean L2-normalized embedding of a set of exemplar images
+$X_c$ of that class,
 
 $$
 \mu_c^{(g)} = \frac{\displaystyle\sum_{x \in X_c} \hat{g}(x)}
