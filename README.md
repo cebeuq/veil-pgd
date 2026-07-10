@@ -279,7 +279,6 @@ ensemble/                          the attack implementation
   towers/                          differentiable loaders for VLM and foundation vision towers
 src/veil_pgd/                      legacy typographic-overlay CLI and service adapters
 scripts/                           frontier evaluation, aggregation, and test-set builders
-research/                          design notes, scouting reports, and results
 services/                          GPU inference service for legacy experiments
 ```
 
